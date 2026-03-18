@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Manage User Lookups Schema",
+  "description": "Schema for validating Manage User Lookups API response - User roles and permissions",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "properties": {
+      "isAgent": {
+        "type": "boolean",
+        "description": "Flag indicating if the role is an agent role"
+      },
+      "roleId": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Unique identifier for the user role"
+      },
+      "roleName": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100,
+        "description": "Name of the user role"
+      }
+    },
+    "required": ["isAgent", "roleId", "roleName"],
+    "additionalProperties": false
+  },
+  "uniqueItems": true
+}

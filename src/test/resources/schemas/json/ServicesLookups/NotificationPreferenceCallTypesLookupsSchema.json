@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Notification Preference Call Types Lookups Schema",
+  "description": "Schema for validating Notification Preference Call Types Lookups API response",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "properties": {
+      "callCell": {
+        "type": ["string", "null"],
+        "description": "Cell phone number for calls"
+      },
+      "callHome": {
+        "type": ["string", "null"],
+        "description": "Home phone number for calls"
+      },
+      "callOffice": {
+        "type": ["string", "null"],
+        "description": "Office phone number for calls"
+      },
+      "callTypeId": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Unique identifier for the call type"
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Full description of the call type"
+      },
+      "email": {
+        "type": ["string", "null"],
+        "format": "email",
+        "description": "Email address for notifications"
+      },
+      "faxHome": {
+        "type": ["string", "null"],
+        "description": "Home fax number"
+      },
+      "faxOffice": {
+        "type": ["string", "null"],
+        "description": "Office fax number"
+      },
+      "faxTriage": {
+        "type": ["string", "null"],
+        "description": "Triage fax number"
+      },
+      "holdForAM": {
+        "type": ["boolean", "null"],
+        "description": "Flag to hold notifications until AM"
+      },
+      "page": {
+        "type": ["string", "null"],
+        "description": "Pager information"
+      },
+      "shortDesc": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 50,
+        "description": "Short description or abbreviation",
+        "examples": ["P2D", "D2P", "EMR"]
+      },
+      "sortOrder": {
+        "type": ["integer", "null"],
+        "minimum": 0,
+        "description": "Order for sorting call types"
+      },
+      "isCallType": {
+        "type": "boolean",
+        "description": "Flag indicating if this is a call type"
+      },
+      "notificationPrefAlternet": {
+        "type": "array",
+        "description": "Alternative notification preferences",
+        "items": {
+          "type": "object"
+        }
+      },
+      "messaging": {
+        "type": "array",
+        "description": "Messaging configuration",
+        "items": {
+          "type": "object"
+        }
+      },
+      "notificationPreferences": {
+        "type": "array",
+        "description": "Notification preferences configuration",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "callTypeId",
+      "description",
+      "shortDesc",
+      "isCallType",
+      "notificationPrefAlternet",
+      "messaging",
+      "notificationPreferences"
+    ],
+    "additionalProperties": false
+  }
+}

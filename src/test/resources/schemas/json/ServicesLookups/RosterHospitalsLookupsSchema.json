@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Roster Hospitals Lookups Schema",
+  "description": "Schema for validating Roster Hospitals Lookups API response",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "properties": {
+      "hospitalId": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Unique identifier for the hospital"
+      },
+      "hospitalName": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Name of the hospital",
+        "examples": [
+          "Sky Ridge Hospital",
+          "St. Joseph",
+          "St. Anthonys North",
+          "Rose Medical Center",
+          "Childrens Hospital"
+        ]
+      },
+      "practiceId": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Identifier of the practice associated with the hospital"
+      }
+    },
+    "required": ["hospitalId", "hospitalName", "practiceId"],
+    "additionalProperties": false
+  },
+  "uniqueItems": true
+}

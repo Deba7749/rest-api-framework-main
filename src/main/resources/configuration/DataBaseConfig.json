@@ -1,0 +1,7 @@
+{
+  "hostname": "glados-aurora-dev.cluster-cqkezfpvhepv.us-east-1.rds.amazonaws.com",
+  "port": 3306,
+  "schema": "glados_practice_dev",
+  "dbusername": "master-user",
+  "dbpassword": "Wawa=yummy400"
+}

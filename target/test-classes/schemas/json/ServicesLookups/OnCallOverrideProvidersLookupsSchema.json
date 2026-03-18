@@ -1,0 +1,137 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OnCall Override Providers Lookups Schema",
+  "description": "Schema for validating OnCall Override Providers Lookups API response",
+  "type": "array",
+  "minItems": 0,
+  "items": {
+    "type": "object",
+    "properties": {
+      "providerId": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Unique identifier for the provider"
+      },
+      "firstName": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "description": "First name of the provider"
+      },
+      "lastName": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "description": "Last name of the provider"
+      },
+      "mi": {
+        "type": ["string", "null"],
+        "description": "Middle initial of the provider (can be empty string or null)"
+      },
+      "tital": {
+        "type": ["string", "null"],
+        "description": "Title of the provider (e.g., MD, PA, NP)"
+      },
+      "email": {
+        "type": ["string", "null"],
+        "format": "email",
+        "description": "Email address of the provider"
+      },
+      "practiceId": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "ID of the practice the provider belongs to"
+      },
+      "subscriptionId": {
+        "type": ["string", "null"],
+        "pattern": "^[0-9]+(,[0-9]+)*$",
+        "description": "Subscription identifier as string (single number or comma-separated numbers)"
+      },
+      "statusId": {
+        "type": "integer",
+        "description": "Status identifier for the provider"
+      },
+      "userId": {
+        "type": "integer",
+        "description": "User ID associated with the provider"
+      },
+      "userName": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "description": "Username of the provider"
+      },
+      "mobile": {
+        "type": ["string", "null"],
+        "description": "Mobile phone number"
+      },
+      "homePhone": {
+        "type": ["string", "null"],
+        "description": "Home phone number"
+      },
+      "officePhone": {
+        "type": ["string", "null"],
+        "description": "Office phone number"
+      },
+      "officePhoneExt": {
+        "type": ["string", "null"],
+        "description": "Office phone extension (can be empty string or null)"
+      },
+      "fax": {
+        "type": ["string", "null"],
+        "description": "Fax number"
+      },
+      "backline": {
+        "type": ["string", "null"],
+        "description": "Backline phone number"
+      },
+      "phonetic": {
+        "type": ["string", "null"],
+        "description": "Phonetic spelling of name"
+      },
+      "lastModified": {
+        "type": ["string", "null"],
+        "description": "Last modified timestamp (always null in this response)"
+      },
+      "modifiedBy": {
+        "type": ["string", "null"],
+        "description": "User who last modified the record (always null in this response)"
+      },
+      "modifiedDateTime": {
+        "type": ["string", "null"],
+        "description": "Last modified date and time (always null in this response)"
+      },
+      "optedForTelehealth": {
+        "type": "boolean",
+        "description": "Flag indicating if provider opted for telehealth"
+      },
+      "userProfilePhotoUrl": {
+        "type": ["string", "null"],
+        "description": "URL to provider's profile photo"
+      },
+      "secondaryRoles": {
+        "type":["string", "null"],
+        "description": "Secondary roles of the provider (always null in this response)"
+      },
+      "enableSmsNotification": {
+        "type": "boolean",
+        "description": "Flag indicating if SMS notifications are enabled for the provider"
+      },
+      "fhirProviderId": {
+        "type": ["string", "null"],
+        "description": "FHIR provider identifier (always null in this response)"
+      },
+      "opStaffId": {
+        "type": ["string", "null"],
+        "description": "OP staff identifier (always null in this response)"
+      }
+    },
+    "required": [
+      "providerId", "firstName", "lastName", "mi", "tital", "email",
+      "practiceId", "subscriptionId", "statusId", "userId", "userName",
+      "mobile", "homePhone", "officePhone", "officePhoneExt", "fax",
+      "backline", "phonetic", "lastModified", "modifiedBy", "modifiedDateTime",
+      "optedForTelehealth", "userProfilePhotoUrl", "secondaryRoles",
+      "enableSmsNotification", "fhirProviderId", "opStaffId"
+    ],
+    "additionalProperties": false
+  },
+  "uniqueItems": true
+}

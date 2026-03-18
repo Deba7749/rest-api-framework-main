@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="INFO">
+    <Appenders>
+        <RollingFile name="LogToFile" fileName="logs/Remedy_Admin execution-${date:yyyy-MM-dd_HH_mm_ss}.log"
+                     filePattern="logs/Remedy_Admin execution-%d{yyyy-MM-dd_HH_mm_ss}-%i.log">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} - (%p) %m%n"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="1.9 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="10"/>
+        </RollingFile>
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} - (%p) %m%n"/>
+        </Console>
+    </Appenders>
+    <Loggers>
+        <Root level="INFO">
+            <AppenderRef ref="LogToFile"/>
+            <AppenderRef ref="Console"/>
+        </Root>
+    </Loggers>
+</Configuration>

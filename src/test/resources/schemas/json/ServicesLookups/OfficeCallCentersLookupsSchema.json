@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Office Call Centers Lookups Schema",
+  "description": "Schema for validating Office Call Centers Lookups API response - supports both empty arrays and arrays with call center data",
+  "type": "array",
+  "minItems": 0,
+  "maxItems": 100,
+  "items": {
+    "type": "object",
+    "properties": {
+      "callCenterId": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9999,
+        "description": "Unique identifier for the call center"
+      },
+      "callCenterName": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Name of the call center"
+      },
+      "location": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 100,
+        "description": "Physical location of the call center"
+      },
+      "phoneNumber": {
+        "type": ["string", "null"],
+        "pattern": "^[+]?[0-9\\s\\-\\(\\)\\.\\/]+$",
+        "description": "Contact phone number for the call center"
+      },
+      "isActive": {
+        "type": "boolean",
+        "description": "Flag indicating if the call center is currently active"
+      },
+      "capacity": {
+        "type": ["integer", "null"],
+        "minimum": 0,
+        "maximum": 1000,
+        "description": "Maximum capacity of the call center"
+      },
+      "operatingHours": {
+        "type": ["string", "null"],
+        "description": "Operating hours of the call center (e.g., '24/7', '9AM-5PM')"
+      }
+    },
+    "required": ["callCenterId", "callCenterName"],
+    "additionalProperties": false
+  },
+  "uniqueItems": true
+}

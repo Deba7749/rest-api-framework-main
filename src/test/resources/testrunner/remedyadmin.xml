@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Remedy_Admin_API_Testing_Framework" data-provider-thread-count="3">
+    <listeners>
+        <listener class-name="org.op_ra.listeners.ListenerClass"></listener>
+        <listener class-name="org.op_ra.listeners.MethodInterceptor"></listener>
+        <listener class-name="org.op_ra.listeners.EnvironmentListener"></listener>
+        <listener class-name="org.op_ra.listeners.AnnotationTransformer"></listener>
+    </listeners>
+    <test name="Remedy_Admin_API_Testing_Framework" thread-count="1">
+
+        <classes>
+            <class name="org.op_ra.tests.remedyadminservice.TestServicesLookups"></class>
+            <class name="org.op_ra.tests.remedyadminservice.TestTwilioAllowedApi"></class>
+        </classes>
+    </test>
+</suite>

@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Rosters Providers Lookups Schema",
+  "description": "Schema for validating Rosters Providers Lookups API response",
+  "type": "array",
+  "minItems": 0,
+  "items": {
+    "type": "object",
+    "properties": {
+      "backline": { "type": ["string", "null"] },
+      "email": { "type": ["string", "null"], "format": "email" },
+      "fax": { "type": ["string", "null"] },
+      "firstName": { "type": ["string", "null"] },
+      "homePhone": { "type": ["string", "null"] },
+      "lastModified": {
+        "type": ["string", "null"],
+        "description": "Last modified information with username and timestamp in custom format"
+      },
+      "secondaryRoles": { "type": ["string", "null"] },
+      "lastName": { "type": ["string", "null"] },
+      "mi": { "type": ["string", "null"] },
+      "mobile": { "type": ["string", "null"] },
+      "modifiedBy": { "type": ["string", "null"] },
+      "modifiedDateTime": {
+        "type": ["string", "null"],
+        "anyOf": [
+          { "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$" },
+          { "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,12})?Z$" },
+          { "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\+|-)\\d{2}:?\\d{2}$" }
+        ]},
+      "officePhone": { "type": ["string", "null"] },
+      "officePhoneExt": { "type": ["string", "null"] },
+      "phonetic": { "type": ["string", "null"] },
+      "practiceId": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "ID of the practice the provider belongs to"
+      },
+      "providerId": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Unique identifier for the provider"
+      },
+      "subscriptionId": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^[0-9]+(,[0-9]+)*$"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Subscription identifier as string (single number or comma-separated numbers) or null"
+      },
+      "statusId": {
+        "type": "integer",
+        "description": "Status identifier for the provider"
+      },
+      "tital": { "type": ["string", "null"] },
+      "userId": { "type": ["integer", "null"] },
+      "userName": { "type": ["string", "null"] },
+      "optedForTelehealth": { "type": ["boolean", "null"] },
+      "userProfilePhotoUrl": { "type": ["string", "null"], "format": "uri" },
+      "enableSmsNotification": { "type": ["boolean", "null"] },
+      "fhirProviderId": { "type": ["string", "null"] },
+      "opStaffId": { "type": ["string", "null"] }
+    },
+    "required": [
+      "firstName",
+      "lastName",
+      "email",
+      "userId",
+      "userName",
+      "providerId",
+      "practiceId"
+    ],
+    "additionalProperties": false
+  },
+  "uniqueItems": true
+}
+

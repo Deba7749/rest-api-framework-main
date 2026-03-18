@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Provider Lookups Schema",
+  "description": "Schema for validating Provider Lookups API response",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100,
+        "description": "Name of the provider/carrier",
+        "examples": ["MetroCall 1-Way", "T-Mobile", "Verizon"]
+      },
+      "pagerCoID": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Unique identifier for the pager company",
+        "examples": [1, 2, 3]
+      }
+    },
+    "required": ["name", "pagerCoID"],
+    "additionalProperties": false
+  },
+  "uniqueItems": true
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Get Rooms Schema",
+  "description": "Schema for validating Twilio Get Rooms API response - supports both empty arrays and arrays with room data",
+  "type": "array",
+  "minItems": 0,
+  "maxItems": 1000,
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "null",
+        "description": "Room identifier (always null in this response)"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100,
+        "pattern": "^[A-Z]{2}[0-9]{8}$",
+        "description": "Room name with format: 2 uppercase letters followed by 8 digits"
+      },
+      "participantCount": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 50,
+        "description": "Current number of participants in the room"
+      },
+      "maxParticipants": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50,
+        "description": "Maximum number of participants allowed in the room"
+      }
+    },
+    "required": ["id", "name", "participantCount", "maxParticipants"],
+    "additionalProperties": false
+  },
+  "uniqueItems": true
+}

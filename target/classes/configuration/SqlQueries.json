@@ -1,0 +1,7 @@
+{
+  "selectqueries": {
+  },
+  "runnerlistqueries": {
+    "testCaseLists": "SELECT * FROM remedy_admin_runner_manager;"
+  }
+}
